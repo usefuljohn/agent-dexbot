@@ -1,0 +1,66 @@
+{
+        "setup_dexbot_worker": {
+            "path": "tools/bitshares_tools.py",
+            "description": "Sets up or updates the configuration profile for a DEXBot grid worker.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "bot_name": {
+                        "type": "string",
+                        "description": "Friendly name for the bot"
+                    },
+                    "bot_config": {
+                        "type": "object",
+                        "description": "Configuration object containing assetA, assetB, startPrice, maxPrice, minPrice, gridPrice, incrementPercent, targetSpreadPercent, activeOrders, botFunds, etc. (follow the bot config schema)."
+                    }
+                },
+                "required": ["bot_name", "bot_config"]
+            }
+        },
+        "start_dexbot_worker": {
+            "path": "tools/bitshares_tools.py",
+            "description": "Starts the node.js background worker for a fully configured DEXBot grid bot.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "bot_name": {
+                        "type": "string",
+                        "description": "Friendly name for the bot matching an existing configuration."
+                    },
+                    "private_key": {
+                        "type": "string",
+                        "description": "The private key associated with the worker's BitShares account, necessary for transaction signing."
+                    }
+                },
+                "required": ["bot_name", "private_key"]
+            }
+        },
+        "stop_dexbot_worker": {
+            "path": "tools/bitshares_tools.py",
+            "description": "Stops an actively running DEXBot worker.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "bot_name": {
+                        "type": "string",
+                        "description": "Friendly name for the bot."
+                    }
+                },
+                "required": ["bot_name"]
+            }
+        },
+        "check_dexbot_status": {
+            "path": "tools/bitshares_tools.py",
+            "description": "Checks the status and recent logs of a DEXBot worker.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "bot_name": {
+                        "type": "string",
+                        "description": "Friendly name for the bot."
+                    }
+                },
+                "required": ["bot_name"]
+            }
+        }
+}
